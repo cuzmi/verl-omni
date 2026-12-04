@@ -1,0 +1,61 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.2
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+name, driver_version
+NVIDIA L4, 620.70.06
+torch 2.14.0+cu130 cuda 13.0 available True
+##### STEP 11
+    warnings.warn(f"torchtitan engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41: UserWarning: veomni engine is not available: ModuleNotFoundError("No module named 'veomni'")
+    warnings.warn(f"veomni engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50: UserWarning: automodel engine is not available: ModuleNotFoundError("No module named 'nemo_automodel'")
+    warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_______ test_cuda_latent_primary_exports_image_previews[latent_shape0-0] _______
+----------------------------- Captured stdout call -----------------------------
+Dumped generations to /tmp/pytest-of-root/pytest-0/test_cuda_latent_primary_expor0/5.jsonl
+_______ test_cuda_latent_primary_exports_image_previews[latent_shape0-1] _______
+----------------------------- Captured stdout call -----------------------------
+Dumped generations to /tmp/pytest-of-root/pytest-0/test_cuda_latent_primary_expor1/5.jsonl
+_______ test_cuda_latent_primary_exports_image_previews[latent_shape1-0] _______
+----------------------------- Captured stdout call -----------------------------
+Dumped generations to /tmp/pytest-of-root/pytest-0/test_cuda_latent_primary_expor2/5.jsonl
+_______ test_cuda_latent_primary_exports_image_previews[latent_shape1-1] _______
+----------------------------- Captured stdout call -----------------------------
+Dumped generations to /tmp/pytest-of-root/pytest-0/test_cuda_latent_primary_expor3/5.jsonl
+=========================== short test summary info ============================
+PASSED tests/trainer/diffusion/test_artifact_preview_dump.py::test_cuda_latent_primary_exports_image_previews[latent_shape0-0]
+PASSED tests/trainer/diffusion/test_artifact_preview_dump.py::test_cuda_latent_primary_exports_image_previews[latent_shape0-1]
+PASSED tests/trainer/diffusion/test_artifact_preview_dump.py::test_cuda_latent_primary_exports_image_previews[latent_shape1-0]
+PASSED tests/trainer/diffusion/test_artifact_preview_dump.py::test_cuda_latent_primary_exports_image_previews[latent_shape1-1]
+PASSED tests/pipelines/test_minimax_h3_meta_output.py::test_meta_placeholder_with_cuda_training_inputs[diffusion_nft]
+PASSED tests/pipelines/test_minimax_h3_meta_output.py::test_meta_placeholder_with_cuda_training_inputs[flow_grpo]
+6 passed, 23 warnings in 48.01s
+
+[exit code] 0

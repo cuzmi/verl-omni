@@ -1,0 +1,8 @@
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_lora_separate_fails_before_ray_initialization[actor_rollout_ref.model.lora_adapter_path-/tmp/adapter]
+  /root/verl-omni/tests/trainer/diffusion/test_separate_trainer_on_cpu.py:151: DeprecationWarning: VisualRewardManager is deprecated since v0.4.0 and will be removed in a future release. Set reward.reward_manager.name=MultiVisualRewardManager and configure scorers under reward.reward_functions; see docs/algo/named_reward_models.md.
+    main_diffusion.run_diffusion(config)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1074 passed, 159 warnings in 240.08s (0:04:00)
+
+[exit code] 0

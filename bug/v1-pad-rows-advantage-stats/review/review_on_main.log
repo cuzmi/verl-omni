@@ -1,0 +1,14 @@
+    warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 17 deselected, 6 warnings in 70.51s (0:01:10)
+
+[exit code] 0

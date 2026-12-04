@@ -1,0 +1,47 @@
+            adv_kwargs["reward_baselines"] = data.batch["reward_baselines"]
+    
+        adv_estimator_fn = get_diffusion_adv_estimator_fn(adv_estimator)
+        if adv_estimator == DiffusionAdvantageEstimator.FLOW_GRPO:
+            adv_kwargs["norm_adv_by_std_in_grpo"] = norm_adv_by_std_in_grpo
+            adv_kwargs["global_std"] = global_std
+>       advantages, returns = adv_estimator_fn(**adv_kwargs)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: test_sync_pad_rows_keep_reward_baselines.<locals>.baseline_shift() missing 1 required positional argument: 'reward_baselines'
+
+verl_omni/trainer/diffusion/ray_diffusion_trainer.py:209: TypeError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/site-packages/ray/util/state/util.py:55
+  /usr/local/lib/python3.12/site-packages/ray/util/state/util.py:55: DeprecationWarning: Ray state API is no longer experimental. Please import from `ray.util.state`. instead. Importing from `ray.experimental` will be deprecated in future releases. 
+    warnings.warn(
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:32
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:32: UserWarning: torchtitan engine is not available: ModuleNotFoundError("No module named 'torchtitan'")
+    warnings.warn(f"torchtitan engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41: UserWarning: veomni engine is not available: ModuleNotFoundError("No module named 'veomni'")
+    warnings.warn(f"veomni engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50: UserWarning: automodel engine is not available: ModuleNotFoundError("No module named 'nemo_automodel'")
+    warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+
+tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_padded_single_score_has_zero_advantage[True]
+  /root/verl-omni/verl_omni/trainer/diffusion/diffusion_algos.py:258: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1913.)
+    batch_std = torch.std(scores)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_padded_single_score_has_zero_advantage[True]
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_pad_rows_keep_reward_baselines
+2 failed, 4 passed, 14 deselected, 7 warnings in 79.05s (0:01:19)
+
+[exit code] 0
