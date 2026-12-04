@@ -4,8 +4,10 @@
 
 | | commit | 说明 |
 |---|---|---|
-| 修复前 | `0bc4a9b` | 只加了测试，训练代码与 main（`c0adf29`）相同 |
-| 修复后 | `dbcdb87` | `_compute_advantage` 只用真实行计算 advantage |
+| 修复前 | `770ebaf` | 只加了测试，训练代码与 main（`c0adf29`）相同 |
+| 修复后 | `3a12723` | `_compute_advantage` 只用真实行计算 advantage |
+
+实验是在 `0bc4a9b` / `dbcdb87` 上跑的。之后这两个提交补了签名行，提交号变成上表的值，代码完全相同。
 
 ## 问题
 
