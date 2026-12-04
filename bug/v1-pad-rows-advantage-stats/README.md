@@ -1,6 +1,6 @@
 # 实验结果：V1 sync 补齐行影响 GRPO advantage
 
-分支 `bug/v1-pad-rows-advantage-stats` 的实验结果。
+分支 `bug/v1-pad-rows-advantage-stats` 的实验结果。第一次看的话，建议先读 [explainer.md](explainer.md)：用简单的例子讲问题是什么、怎么发现的、有哪些修法、改了之后有什么影响。
 
 | | commit | 说明 |
 |---|---|---|
@@ -79,6 +79,7 @@ pytest -q -n auto --dist loadfile tests/trainer/diffusion/
 
 ## 文件
 
+- `explainer.md`：入门讲解（问题、发现过程、几种修法、修改后的影响）
 - `advantages.csv`：上面两张表的数据
 - `before_fix.log`、`after_fix.log`：两次运行的输出（演示 + 测试）
 - `demo_pad_effect.py`：生成 advantage 数字的脚本
