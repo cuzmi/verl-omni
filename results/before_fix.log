@@ -1,0 +1,84 @@
+##### DEMO
+W1204 20:42:37.835000 7 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1204 20:42:37.837000 7 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1204 20:42:37.851000 7 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+WARNING:2026-12-04 20:42:47,276:FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+WARNING:2026-12-04 20:42:51,271:No supported accelerator detected. Registered: ('nvidia', 'huawei', 'amd'). Falling back to 'nvidia'.
+WARNING:2026-12-04 20:42:51,274:Platform 'nvidia' (PlatformCUDA) is registered but not available. This may be due to this ray actor being a CPU-only actor.
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:32: UserWarning: torchtitan engine is not available: ModuleNotFoundError("No module named 'torchtitan'")
+  warnings.warn(f"torchtitan engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41: UserWarning: veomni engine is not available: ModuleNotFoundError("No module named 'veomni'")
+  warnings.warn(f"veomni engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50: UserWarning: automodel engine is not available: ModuleNotFoundError("No module named 'nemo_automodel'")
+  warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+  warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+  warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+
+=== global_std=True: 6 real rows padded to 8
+row | prompt | score | no padding (correct) | padded
+1 | A | 1.00 | +1.1429 | +1.0980
+2 | A | 0.00 | -1.1429 | -1.0980
+3 | B | 0.00 | -1.1429 | -1.0980
+4 | B | 1.00 | +1.1429 | +1.0980
+5 | C | 0.50 | +0.2857 | +0.2745
+6 | C | 0.25 | -0.2857 | -0.2745
+7 | A(copy) | 1.00 | - | +0.0000
+8 | A(copy) | 0.00 | - | +0.0000
+real rows match the reference: False (max diff 0.0450)
+
+=== global_std=False: 6 real rows padded to 8
+row | prompt | score | no padding (correct) | padded
+1 | A | 1.00 | +0.8659 | +0.9352
+2 | A | 0.00 | -0.8659 | -0.9352
+3 | B | 0.00 | -0.8659 | -0.8659
+4 | B | 1.00 | +0.8659 | +0.8659
+5 | C | 0.50 | +0.8654 | +0.8654
+6 | C | 0.25 | -0.8654 | -0.8654
+7 | A(copy) | 1.00 | - | +0.0000
+8 | A(copy) | 0.00 | - | +0.0000
+real rows match the reference: False (max diff 0.0694)
+##### TARGET TEST
+    warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+
+../../usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69
+  /usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+    warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_pad_rows_do_not_shift_real_row_advantages[True]
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_pad_rows_do_not_shift_real_row_advantages[False]
+2 failed, 1 passed, 14 deselected, 6 warnings in 49.92s
+##### DIFFUSION SUITE
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_lora_separate_fails_before_ray_initialization[actor_rollout_ref.model.lora_adapter_path-/tmp/adapter]
+  /root/verl-omni/verl_omni/trainer/main_diffusion.py:147: DeprecationWarning: The legacy (v0) diffusion trainer is deprecated and will be removed in a future release. The V1 trainer (TransferQueue + ReplayBuffer) is the default since v0.3.0; launch `python -m verl_omni.trainer.main_diffusion_v1` to use it.
+    _deprecate_v0_trainer(config)
+
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_run_diffusion_validates_before_ray_initialization
+  /root/verl-omni/tests/trainer/diffusion/test_separate_trainer_on_cpu.py:84: DeprecationWarning: VisualRewardManager is deprecated since v0.4.0 and will be removed in a future release. Set reward.reward_manager.name=MultiVisualRewardManager and configure scorers under reward.reward_functions; see docs/algo/named_reward_models.md.
+    main_diffusion.run_diffusion(separate_config)
+
+tests/trainer/diffusion/test_v1_default_on_cpu.py::test_run_diffusion_v1_force_enables_transfer_queue_before_ray_init[default]
+tests/trainer/diffusion/test_v1_default_on_cpu.py::test_run_diffusion_v1_force_enables_transfer_queue_before_ray_init[user_env_vars]
+tests/trainer/diffusion/test_v1_default_on_cpu.py::test_run_diffusion_v1_force_enables_transfer_queue_before_ray_init[capture_hook]
+  /root/verl-omni/tests/trainer/diffusion/test_v1_default_on_cpu.py:135: DeprecationWarning: VisualRewardManager is deprecated since v0.4.0 and will be removed in a future release. Set reward.reward_manager.name=MultiVisualRewardManager and configure scorers under reward.reward_functions; see docs/algo/named_reward_models.md.
+    main_v1.run_diffusion_v1(config, task_runner_class=FakeRunner)
+
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_lora_separate_fails_before_ray_initialization[actor_rollout_ref.model.lora.rank-8]
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_lora_separate_fails_before_ray_initialization[actor_rollout_ref.model.lora_rank-8]
+tests/trainer/diffusion/test_separate_trainer_on_cpu.py::test_lora_separate_fails_before_ray_initialization[actor_rollout_ref.model.lora_adapter_path-/tmp/adapter]
+  /root/verl-omni/tests/trainer/diffusion/test_separate_trainer_on_cpu.py:151: DeprecationWarning: VisualRewardManager is deprecated since v0.4.0 and will be removed in a future release. Set reward.reward_manager.name=MultiVisualRewardManager and configure scorers under reward.reward_functions; see docs/algo/named_reward_models.md.
+    main_diffusion.run_diffusion(config)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_pad_rows_do_not_shift_real_row_advantages[True]
+FAILED tests/trainer/diffusion/test_v1_parameter_sync_on_cpu.py::test_sync_pad_rows_do_not_shift_real_row_advantages[False]
+2 failed, 1069 passed, 159 warnings in 226.30s (0:03:46)
+
