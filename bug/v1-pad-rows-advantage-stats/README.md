@@ -1,6 +1,6 @@
 # 实验结果：V1 sync 补齐行影响 GRPO advantage
 
-这个分支只存实验结果，不含仓库代码。对应的修复分支是 `bug/v1-pad-rows-advantage-stats`。
+分支 `bug/v1-pad-rows-advantage-stats` 的实验结果。
 
 | | commit | 说明 |
 |---|---|---|
