@@ -7,3 +7,4 @@
 ## 目录
 
 - [`bug/v1-pad-rows-advantage-stats/`](bug/v1-pad-rows-advantage-stats/README.md)：V1 sync 补齐行影响 GRPO advantage，修复前后对比；[入门讲解](bug/v1-pad-rows-advantage-stats/explainer.md)
+- [`bug/dance-grpo-adv-norm-knobs/`](bug/dance-grpo-adv-norm-knobs/README.md)：DanceGRPO 忽略两个 advantage 归一化开关，修复前后对比；[入门讲解](bug/dance-grpo-adv-norm-knobs/explainer.md)

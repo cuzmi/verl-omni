@@ -1,0 +1,84 @@
+##### ENV
+torch 2.14.0+cpu | vllm 0.33.0
+##### DEMO
+W1206 00:48:30.734000 15 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 00:48:30.760000 15 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 00:48:30.761000 15 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+WARNING:2026-12-06 00:48:40,022:FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+WARNING:2026-12-06 00:48:44,756:No supported accelerator detected. Registered: ('nvidia', 'huawei', 'amd'). Falling back to 'nvidia'.
+WARNING:2026-12-06 00:48:44,759:Platform 'nvidia' (PlatformCUDA) is registered but not available. This may be due to this ray actor being a CPU-only actor.
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:32: UserWarning: torchtitan engine is not available: ModuleNotFoundError("No module named 'torchtitan'")
+  warnings.warn(f"torchtitan engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:41: UserWarning: veomni engine is not available: ModuleNotFoundError("No module named 'veomni'")
+  warnings.warn(f"veomni engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:50: UserWarning: automodel engine is not available: ModuleNotFoundError("No module named 'nemo_automodel'")
+  warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:60: UserWarning: mindspeed engine is not available: ModuleNotFoundError("No module named 'megatron'")
+  warnings.warn(f"mindspeed engine is not available: {e!r}", stacklevel=1)
+/usr/local/lib/python3.12/site-packages/verl/workers/engine/__init__.py:69: UserWarning: megatron engine is not available: ModuleNotFoundError("No module named 'megatron'")
+  warnings.warn(f"megatron engine is not available: {e!r}", stacklevel=1)
+====================================================================================================
+Example 1: 2 prompts x 2 images, one timestep
+  rewards = [1.0, 3.0, 10.0, 30.0], uid = ['a', 'a', 'b', 'b']
+====================================================================================================
+norm_adv_by_std_in_grpo=True  global_std=True 
+  expected     [-0.0755, +0.0755, -0.7552, +0.7552]
+  flow_grpo    [-0.0755, +0.0755, -0.7552, +0.7552]  == expected
+  dance_grpo   [-0.0755, +0.0755, -0.7552, +0.7552]  == expected
+norm_adv_by_std_in_grpo=True  global_std=False
+  expected     [-0.7071, +0.7071, -0.7071, +0.7071]
+  flow_grpo    [-0.7071, +0.7071, -0.7071, +0.7071]  == expected
+  dance_grpo   [-0.7071, +0.7071, -0.7071, +0.7071]  == expected
+norm_adv_by_std_in_grpo=False global_std=True 
+  expected     [-1.0000, +1.0000, -10.0000, +10.0000]
+  flow_grpo    [-1.0000, +1.0000, -10.0000, +10.0000]  == expected
+  dance_grpo   [-1.0000, +1.0000, -10.0000, +10.0000]  == expected
+norm_adv_by_std_in_grpo=False global_std=False
+  expected     [-1.0000, +1.0000, -10.0000, +10.0000]
+  flow_grpo    [-1.0000, +1.0000, -10.0000, +10.0000]  == expected
+  dance_grpo   [-1.0000, +1.0000, -10.0000, +10.0000]  == expected
+
+====================================================================================================
+Example 2: 2 prompts x 8 images (rollout.n=8 as in the Wan2.2 DanceGRPO recipe), one timestep
+  easy prompt rewards = [8.0, 8.1, 7.9, 8.2, 7.8, 8.0, 8.1, 7.9]
+  hard prompt rewards = [2.0, 9.0, 4.0, 7.0, 3.0, 8.0, 5.0, 6.0]
+  columns: mean |advantage| of the easy prompt, of the hard prompt, and their ratio hard/easy
+====================================================================================================
+norm_adv_by_std_in_grpo=True  global_std=True 
+  expected     easy=0.0473  hard=0.9454  hard/easy= 20.00
+  dance_grpo   easy=0.0473  hard=0.9454  hard/easy= 20.00
+norm_adv_by_std_in_grpo=True  global_std=False
+  expected     easy=0.7632  hard=0.8165  hard/easy=  1.07
+  dance_grpo   easy=0.7632  hard=0.8165  hard/easy=  1.07
+norm_adv_by_std_in_grpo=False global_std=True 
+  expected     easy=0.1000  hard=2.0000  hard/easy= 20.00
+  dance_grpo   easy=0.1000  hard=2.0000  hard/easy= 20.00
+norm_adv_by_std_in_grpo=False global_std=False
+  expected     easy=0.1000  hard=2.0000  hard/easy= 20.00
+  dance_grpo   easy=0.1000  hard=2.0000  hard/easy= 20.00
+
+====================================================================================================
+Summary (example 1)
+====================================================================================================
+  flow_grpo    matches the requested setting in 4 of 4 settings
+  dance_grpo   matches the requested setting in 4 of 4 settings
+##### TARGET TEST
+tests/trainer/diffusion/test_diffusion_core_algos_on_cpu.py::test_dance_grpo_dispatch_forwards_normalization_options[True-True] PASSED [ 25%]
+tests/trainer/diffusion/test_diffusion_core_algos_on_cpu.py::test_dance_grpo_dispatch_forwards_normalization_options[True-False] PASSED [ 50%]
+tests/trainer/diffusion/test_diffusion_core_algos_on_cpu.py::test_dance_grpo_dispatch_forwards_normalization_options[False-True] PASSED [ 75%]
+tests/trainer/diffusion/test_diffusion_core_algos_on_cpu.py::test_dance_grpo_dispatch_forwards_normalization_options[False-False] PASSED [100%]
+======================== 4 passed, 6 warnings in 28.99s ========================
+##### SUITE
+FAILED tests/trainer/omni/test_avqa_video_megatron_config_on_cpu.py::test_avqa_video_recipe[overrides0-8-4-4]
+FAILED tests/trainer/omni/test_avqa_video_megatron_config_on_cpu.py::test_avqa_video_recipe[overrides1-6-2-2]
+FAILED tests/trainer/omni/test_avqa_video_megatron_config_on_cpu.py::test_avqa_video_recipe[overrides2-8-4-4]
+FAILED tests/trainer/omni/test_avqa_video_megatron_config_on_cpu.py::test_video_launcher_preserves_caller_overrides
+FAILED tests/trainer/omni/test_geo3k_megatron_config_on_cpu.py::test_geo3k_full_model_recipe
+FAILED tests/trainer/omni/test_avqa_megatron_config_on_cpu.py::test_avqa_full_model_recipe[6-2-2-False]
+FAILED tests/trainer/omni/test_avqa_megatron_config_on_cpu.py::test_avqa_full_model_recipe[8-4-4-False]
+FAILED tests/trainer/omni/test_avqa_megatron_config_on_cpu.py::test_avqa_full_model_recipe[8-4-4-True]
+ERROR tests/trainer/omni/test_audiomcq_megatron_config_on_cpu.py::test_public_recipe_selects_megatron_and_v1_separate_async
+ERROR tests/trainer/omni/test_audiomcq_megatron_config_on_cpu.py::test_megatron_worker_initialization_selects_ppo_loss
+8 failed, 1306 passed, 11 skipped, 190 warnings, 2 errors in 250.53s (0:04:10)
+
+[exit code] 0

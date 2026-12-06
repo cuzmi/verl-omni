@@ -1,0 +1,43 @@
+megatron: False | mbridge: False
+    assert process.returncode == 0, f"AudioMCQ config-only launcher failed: {stderr[-2000:]}"
+E   AssertionError: AudioMCQ config-only launcher failed: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+    assert process.returncode == 0, f"AudioMCQ config-only launcher failed: {stderr[-2000:]}"
+E   AssertionError: AudioMCQ config-only launcher failed: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E    +  where 128 = <Popen: returncode: 128 args: ['bash', '/root/verl-omni/examples/gspo_traine...>.returncode
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+E   AssertionError: fatal: not a git repository (or any of the parent directories): .git
+E     
+E   assert 128 == 0
+FAILED tests/trainer/omni/test_avqa_megatron_config_on_cpu.py::test_avqa_full_model_recipe[6-2-2-False]
+FAILED tests/trainer/omni/test_avqa_megatron_config_on_cpu.py::test_avqa_full_model_recipe[8-4-4-False]
+
+[exit code] 0
