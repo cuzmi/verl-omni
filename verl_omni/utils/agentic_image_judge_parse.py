@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -88,9 +89,12 @@ def good_enough_threshold(raw: object | None = None) -> float:
 
 def _safe_float(value: Any, default: float = 0.0) -> float:
     try:
-        return max(0.0, min(1.0, float(value)))
+        number = float(value)
     except (TypeError, ValueError):
         return default
+    if math.isnan(number):
+        return default
+    return max(0.0, min(1.0, number))
 
 
 def snap_score(value: Any, default: float = 0.0) -> float:
